@@ -1,0 +1,31 @@
+{
+  "mode": "Apple Foundation Models",
+  "request": {
+    "task": "Display a voltage waveform",
+    "preference": "In the afternoon",
+    "count": 2,
+    "fixture": false
+  },
+  "events": [
+    {
+      "agent": "inventory",
+      "choice": "scope"
+    },
+    {
+      "endpoint": "inventory",
+      "tool": "hold",
+      "arguments": {
+        "item": "scope",
+        "quantity": 2
+      },
+      "result": {
+        "status": "unavailable",
+        "available": 1
+      }
+    }
+  ],
+  "result": {
+    "status": "unavailable",
+    "available": 1
+  }
+}

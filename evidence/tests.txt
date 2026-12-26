@@ -1,0 +1,15 @@
+test_busy_slot_releases_hold (test_lab.ServiceTests.test_busy_slot_releases_hold) ... ok
+test_confirmation (test_lab.ServiceTests.test_confirmation) ... ok
+test_insufficient_stock_skips_pickup (test_lab.ServiceTests.test_insufficient_stock_skips_pickup) ... ok
+test_invalid_slot_is_a_tool_fault (test_lab.ServiceTests.test_invalid_slot_is_a_tool_fault) ... ok
+test_model_failure_releases_hold (test_lab.ServiceTests.test_model_failure_releases_hold) ... ok
+test_repeated_release_does_not_inflate_stock (test_lab.ServiceTests.test_repeated_release_does_not_inflate_stock) ... ok
+test_invalid_requests (test_lab.TranslationTests.test_invalid_requests) ... ok
+test_public_contract (test_lab.TranslationTests.test_public_contract) ... ok
+test_reject_missing_ticket (test_lab.TranslationTests.test_reject_missing_ticket) ... ok
+test_reject_wrong_booking (test_lab.TranslationTests.test_reject_wrong_booking) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.166s
+
+OK

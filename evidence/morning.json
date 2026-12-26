@@ -1,0 +1,86 @@
+{
+  "mode": "Apple Foundation Models",
+  "request": {
+    "task": "Measure resistance using a multimeter",
+    "preference": "In the morning",
+    "count": 1,
+    "fixture": false
+  },
+  "events": [
+    {
+      "agent": "inventory",
+      "choice": "meter"
+    },
+    {
+      "endpoint": "inventory",
+      "tool": "hold",
+      "arguments": {
+        "item": "meter",
+        "quantity": 1
+      },
+      "result": {
+        "status": "held",
+        "ticket": "3581a923e68e",
+        "item": "meter",
+        "quantity": 1
+      }
+    },
+    {
+      "from": "inventory",
+      "to": "pickup",
+      "ticket": "3581a923e68e",
+      "item": "meter",
+      "preference": "In the morning"
+    },
+    {
+      "agent": "pickup",
+      "choice": "09:00"
+    },
+    {
+      "endpoint": "pickup",
+      "tool": "book",
+      "arguments": {
+        "reference": "3581a923e68e",
+        "time": "09:00"
+      },
+      "result": {
+        "status": "booked",
+        "reference": "3581a923e68e",
+        "time": "09:00"
+      }
+    },
+    {
+      "from": "pickup",
+      "to": "inventory",
+      "reply": {
+        "status": "booked",
+        "reference": "3581a923e68e",
+        "time": "09:00"
+      }
+    },
+    {
+      "endpoint": "inventory",
+      "tool": "finish",
+      "arguments": {
+        "ticket": "3581a923e68e",
+        "confirm": true
+      },
+      "result": {
+        "status": "confirmed",
+        "remaining": 1
+      }
+    }
+  ],
+  "result": {
+    "item": "meter",
+    "pickup": {
+      "status": "booked",
+      "reference": "3581a923e68e",
+      "time": "09:00"
+    },
+    "inventory": {
+      "status": "confirmed",
+      "remaining": 1
+    }
+  }
+}

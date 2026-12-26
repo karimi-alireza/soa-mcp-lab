@@ -1,0 +1,86 @@
+{
+  "mode": "Apple Foundation Models",
+  "request": {
+    "task": "Display a voltage waveform",
+    "preference": "In the afternoon",
+    "count": 1,
+    "fixture": false
+  },
+  "events": [
+    {
+      "agent": "inventory",
+      "choice": "scope"
+    },
+    {
+      "endpoint": "inventory",
+      "tool": "hold",
+      "arguments": {
+        "item": "scope",
+        "quantity": 1
+      },
+      "result": {
+        "status": "held",
+        "ticket": "5ea29e7ed76e",
+        "item": "scope",
+        "quantity": 1
+      }
+    },
+    {
+      "from": "inventory",
+      "to": "pickup",
+      "ticket": "5ea29e7ed76e",
+      "item": "scope",
+      "preference": "In the afternoon"
+    },
+    {
+      "agent": "pickup",
+      "choice": "15:00"
+    },
+    {
+      "endpoint": "pickup",
+      "tool": "book",
+      "arguments": {
+        "reference": "5ea29e7ed76e",
+        "time": "15:00"
+      },
+      "result": {
+        "status": "booked",
+        "reference": "5ea29e7ed76e",
+        "time": "15:00"
+      }
+    },
+    {
+      "from": "pickup",
+      "to": "inventory",
+      "reply": {
+        "status": "booked",
+        "reference": "5ea29e7ed76e",
+        "time": "15:00"
+      }
+    },
+    {
+      "endpoint": "inventory",
+      "tool": "finish",
+      "arguments": {
+        "ticket": "5ea29e7ed76e",
+        "confirm": true
+      },
+      "result": {
+        "status": "confirmed",
+        "remaining": 0
+      }
+    }
+  ],
+  "result": {
+    "item": "scope",
+    "pickup": {
+      "status": "booked",
+      "reference": "5ea29e7ed76e",
+      "time": "15:00"
+    },
+    "inventory": {
+      "status": "confirmed",
+      "remaining": 0
+    }
+  }
+}

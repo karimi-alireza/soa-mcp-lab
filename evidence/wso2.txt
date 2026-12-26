@@ -1,0 +1,9 @@
+[2026-12-26 16:57:24,774]  INFO {API} - {api:LabAPI} Initializing API: LabAPI
+[2026-12-26 16:57:24,936]  INFO {PassThroughListeningIOReactorManager} - Pass-through HTTP Listener started on 0.0.0.0:8290
+[2026-12-26 16:57:25,092]  INFO {StartupFinalizer} - WSO2 Micro Integrator started in 5.61 seconds
+POST /lab/normalize  item=scope
+{"equipment":"scope","route":"inventory"}
+HTTP 200
+POST /lab/normalize  item=cable
+{"error":"unknown_item"}
+HTTP 400

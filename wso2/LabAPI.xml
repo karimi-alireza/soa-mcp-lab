@@ -1,0 +1,22 @@
+<api xmlns="http://ws.apache.org/ns/synapse" name="LabAPI" context="/lab">
+  <resource methods="POST" uri-template="/normalize">
+    <inSequence>
+      <filter source="json-eval($.item)" regex="^(scope|meter)$">
+        <then>
+          <payloadFactory media-type="json">
+            <format>{"equipment":"$1","route":"inventory"}</format>
+            <args><arg evaluator="json" expression="$.item"/></args>
+          </payloadFactory>
+        </then>
+        <else>
+          <property name="HTTP_SC" scope="axis2" value="400"/>
+          <payloadFactory media-type="json">
+            <format>{"error":"unknown_item"}</format>
+            <args/>
+          </payloadFactory>
+        </else>
+      </filter>
+      <respond/>
+    </inSequence>
+  </resource>
+</api>
